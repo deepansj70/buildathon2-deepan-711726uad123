@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buildathon Guestbook</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b60;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 25px;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #2563eb;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .message {
+            background: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- WEBSITE TITLE -->
+        <h1>📖 Buildathon Guestbook</h1>
+
+        <!-- NAVIGATION LINKS -->
+        <nav>
+            <a href="/about">About</a>
+            |
+            <a href="/hello/Buildathon">Say Hello</a>
+        </nav>
+
+
+        <!-- GUESTBOOK FORM -->
+        <h2>✍️ Sign the Guestbook</h2>
+
+        <form action="/sign" method="post">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <textarea
+                name="message"
+                placeholder="Write something nice..."
+                required
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Sign the Guestbook
+            </button>
+
+        </form>
+
+
+        <!-- DISPLAY GUESTBOOK MESSAGES -->
+        <h2>
+            💬 Messages ({{ messages|length }})
+        </h2>
+
+        {% for m in messages|reverse %}
+
+            <div class="message">
+
+                <strong>{{ m.name }}</strong>
+
+                <p>{{ m.message }}</p>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty">
+                No messages yet. Be the first!
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
